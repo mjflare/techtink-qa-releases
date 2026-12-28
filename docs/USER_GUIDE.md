@@ -50,7 +50,7 @@ Located under **Battery Report**:
 6. Click **Start 1-Hour Video Playback Test** (optionally toggle **Fullscreen Video Player** for realistic customer viewing load).
    - RefurbQA automatically prevents screen sleep/dimming while running.
    - Every 2 seconds it samples Win32 battery discharge (`mWh`, `%`, `mW`, `mV`) and plots the live discharge curve.
-   - **Result:** Displays **Estimated Total Playback Time (100% -> 0%)**, **New-Battery Design Equivalent**, **Average Power Draw (W)**, **Drain Rate (%/hr)**, and brightness calibration used in the exported HTML/JSON QA certificate.
+   - **Real Capacity Verification:** Integrates actual hardware power ($\int P \cdot dt$) divided by observed `%` drop to compute **Real Measured Full Capacity (`mWh` & health %)** vs. the **BMS Reported Capacity**, exposes over-reporting/phantom BMS capacity (`Warn`), computes **Estimated Playback Time** using the **Real Capacity** alongside the BMS claim, and writes the comparison into the exported HTML/JSON QA certificate.
 
 ### CPU Stress, TjMax & Throttling
 Located under **CPU Stress**:
