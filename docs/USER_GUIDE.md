@@ -43,11 +43,14 @@ Located under **Battery Report**:
 1. Refresh **Win32 IOCTL Telemetry** to inspect Design Capacity, Full Charge Capacity, Health %, Wear %, and Cycle Count.
 2. **Unplug the laptop's AC charger** so the system runs strictly on battery power.
 3. Choose the target duration (default: **`60 min (1 Hour Standard)`**; `15m`, `30m`, `90m`, and `2h` presets are also available).
-4. Keep the **Built-in 1080p Motion Video Loop** (works offline with no media files) or click **Browse Local Video (.mp4/.wmv)...** to play a custom test video via Windows Media Foundation.
-5. Click **Start 1-Hour Video Playback Test** (optionally toggle **Fullscreen Video Player** for realistic customer viewing load).
+4. **Calibrate ~200 nit Brightness (Default On):** RefurbQA automatically detects display brightness control (`WMI` internal panel or `DDC/CI`) and `DXGI` peak luminance (`250`/`300`/`400`/`500 nit` presets), sets screen brightness to the ~200 nit industry baseline before starting, and **restores your original brightness** on pause, stop, or completion.
+5. Choose your playback source & audio settings:
+   - Default verified **1080p H.264 + AAC Audio** stream (`https://media.w3.org/2010/05/sintel/trailer_hd.mp4`) — plays live with synced stereo audio (or click **Cache Offline (14 MB)** to save locally under `tools\video\` with live progress).
+   - Or click **Browse Local Video...** (`.mp4`/`.wmv`/`.mkv`/`.mov`) or **Built-in 1080p Loop** (zero-network GPU motion canvas), and adjust **Mute / Audio Volume (%)** as needed.
+6. Click **Start 1-Hour Video Playback Test** (optionally toggle **Fullscreen Video Player** for realistic customer viewing load).
    - RefurbQA automatically prevents screen sleep/dimming while running.
    - Every 2 seconds it samples Win32 battery discharge (`mWh`, `%`, `mW`, `mV`) and plots the live discharge curve.
-   - **Result:** Displays **Estimated Total Playback Time (100% -> 0%)**, **New-Battery Design Equivalent**, **Average Power Draw (W)**, and **Drain Rate (%/hr)**, and writes the full summary into the exported HTML/JSON QA certificate.
+   - **Result:** Displays **Estimated Total Playback Time (100% -> 0%)**, **New-Battery Design Equivalent**, **Average Power Draw (W)**, **Drain Rate (%/hr)**, and brightness calibration used in the exported HTML/JSON QA certificate.
 
 ### CPU Stress, TjMax & Throttling
 Located under **CPU Stress**:

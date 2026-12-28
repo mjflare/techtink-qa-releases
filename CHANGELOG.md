@@ -18,7 +18,9 @@ First public beta release of the unified **TechTink.ir RefurbQA** Windows diagno
 
 - **1-Hour Battery Video Playback Endurance Test & Runtime Calculator**
   - Added a dedicated video playback drain test in the **Battery Report** tab defaulting to **60 minutes (1 hour)** (with `15m`, `30m`, `60m`, `90m`, and `2h` presets).
-  - Supports both a zero-file **Built-in 1080p Motion Video Loop** and custom `.mp4`/`.wmv`/`.mkv`/`.mov`/`.avi` playback via **Windows Media Foundation (`IMFSourceReader`)**, plus a fullscreen theater player overlay.
+  - Pre-configured with a verified **1080p H.264 + AAC Stereo Audio** stream (`Sintel Trailer` via `https://media.w3.org/2010/05/sintel/trailer_hd.mp4`), editable stream URL field, **Cache Offline (14 MB)** WinHTTP downloader (`tools\video\`), local `.mp4`/`.wmv`/`.mkv` picker, and zero-dependency **Built-in 1080p Motion Video Loop** fallback.
+  - **Synced Audio + Video Playback:** Decodes both the H.264 video track and AAC/PCM audio track simultaneously through Windows Media Foundation (`IMFSourceReader`) -> **CPAL** stereo output with live mute & volume controls.
+  - **Industry-Standard ~200 nit Screen Brightness Calibration:** Automatically probes display peak luminance (`IDXGIOutput6::MaxLuminance` + `WmiMonitorBrightness` internal laptop panel / `dxva2.dll` DDC/CI fallback), locks display brightness to **~200 nits** (`67%` on standard `300 nit` panels, plus `250/300/400/500 nit` presets & slider) during testing, and **automatically restores original brightness** on pause, stop, completion, or exit.
   - Samples Win32 `IOCTL_BATTERY_QUERY_STATUS` every 2 seconds without UI stutter, keeps the display awake via `SetThreadExecutionState`, guards against AC charger connections mid-run, and calculates:
     - **Estimated Total Playback Time (100% -> 0% at current battery health)**
     - **New-Battery Design Equivalent Time** & **Remaining Time**
