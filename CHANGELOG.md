@@ -11,11 +11,10 @@ First public beta release of the unified **TechTink.ir RefurbQA** Windows diagno
 
 ### Highlights & New Features
 
-- **Single-File Standalone Distribution & On-Demand Asset Cache**
-  - Slim universal `TechTinkQA.exe` (~5.18 MB) with embedded `RooyinFree` fonts and report branding.
-  - Standalone runs automatically cache heavy tool packs under `%LOCALAPPDATA%\TechTink\RefurbQA\tools\`, while traditional portable USB bundles with an adjacent `tools\` folder remain 100% supported.
-  - Automatic background fetch for `core-tools.zip` (`LibreHardwareMonitor`, `smartmontools`, `PawnIO`, audio sample) plus 1-click UI downloads for `prime95.zip`, `furmark.zip`, and `backgrounds.zip` with fallback from `qa.techtink.ir` to official GitHub release assets.
-  - Runtime native OS architecture detection (`IsWow64Process2`) so universal `x86` `TechTinkQA.exe` launches native `amd64`/`arm64`/`x86` child helpers.
+- **Single-File Universal Native Dispatcher & On-Demand Asset Cache**
+  - Single **`TechTinkQA.exe`** (~7.9 MB) embeds Deflate-compressed **native binaries for all 3 architectures (`AMD64`, `x86`, `ARM64`)**, detects the host OS architecture at runtime (`IsWow64Process2` + Win7 fallback), unpacks and executes the exact native binary into `%LOCALAPPDATA%\TechTink\RefurbQA\bin\<arch>\`, and embeds `TechTink.ico` + PE version resources across executable, taskbar, titlebar, and Alt+Tab.
+  - Standalone runs automatically cache heavy tool packs under `%LOCALAPPDATA%\TechTink\RefurbQA\tools\`, while traditional portable USB bundles (`bin\<arch>\` + `tools\` alongside `TechTinkQA.exe`) remain 100% supported.
+  - Native Windows **WinHTTP streaming downloader** with live byte/MB progress bars across all screens (`CPU Stress`, `GPU Stress`, `Audio`, `Wallpapers`, `Module Updates`, and global footer), automatic `qa.techtink.ir` -> GitHub Releases fallback, safe `lhm_probe` stop/restart, and automatic post-extraction SMART & audio refresh.
 
 - **1-Hour Battery Video Playback Endurance Test & Runtime Calculator**
   - Added a dedicated video playback drain test in the **Battery Report** tab defaulting to **60 minutes (1 hour)** (with `15m`, `30m`, `60m`, `90m`, and `2h` presets).
@@ -33,7 +32,7 @@ First public beta release of the unified **TechTink.ir RefurbQA** Windows diagno
 
 - **Hardware QA Stations (Multi-Arch `x64` / `x86` / `ARM64`)**
   - **UI & Branding:** Apple-inspired dark workspace, 2-second splash intro, default fullscreen mode, F11 toggle, quit confirmation prompt, and live CPU/GPU/Fan sensor header always visible.
-  - **Input Testing:** Low-latency RawInput Precision Touchpad with true multi-touch finger counter & mouse isolation, ThinkPad Nibble/TrackPoint hardware detection, OS shortcut guard (`Ctrl+W/R`, `Win` hotkeys blocked while testing), and `X + Box` touchscreen tile verification with auto-pass completion.
+  - **Input Testing:** Low-latency RawInput Precision Touchpad with true multi-touch finger counter & mouse isolation, ThinkPad Nibble/TrackPoint hardware detection, OS shortcut guard (`Ctrl+W/R`, `Win` hotkeys blocked while testing), and `X + Box` fullscreen touchscreen tile verification with auto-pass completion and Windows 10/11 edge-swipe gesture suppression (`Widgets` / `Notification Center` disabled while fullscreen).
   - **Stress, Thermal & Fan Control:** Embedded **Prime95** + native Rust FPU burn with `TjMax` estimation + **Thermal** & **Power Throttling** flags; **FurMark** + `memtest_vulkan` VRAM stress; manual **Fan PWM / RPM** override & `PawnIO` / `LibreHardwareMonitor` bridge.
   - **Display & Audio:** Live **Text Sharpness Checker**, official **Blur Busters TestUFO** (`ghosting`, `framerate`, `mprt`, `frameskipping`) launcher with load/Hz sanity warnings; real **Crab Rave** audio file + synth fallback with live `Left` / `Right` / `Both` switching, L↔R balance slider, and `%` volume control.
   - **Platform, Biometrics & Reporting:** Biometric hardware presence & Windows Hello capability inventory (`Wbio` + IR camera crash hardening), SMART health (`smartctl` JSON + `256 MB` sequential read benchmark), SMBIOS/BIOS/TPM/MSDM audit, resolution-matched TechTink wallpaper + lock-screen + small-icons setup, and self-contained HTML/JSON/CSV QA certificate export.

@@ -7,14 +7,15 @@ Welcome to the official guide for **TechTink.ir RefurbQA (`v0.1 Beta`)**.
 ## 1. Installation & First Launch
 
 ### Single-File Mode (Recommended)
-1. Download **`TechTinkQA.exe`** from the [Latest Release](https://github.com/mjflare/techtink-qa-releases/releases/latest).
-2. Double-click `TechTinkQA.exe` anywhere on Windows (`Desktop`, `Downloads`, or USB drive).
+1. Download the single **`TechTinkQA.exe`** from the [Latest Release](https://github.com/mjflare/techtink-qa-releases/releases/latest).
+2. Double-click `TechTinkQA.exe` anywhere on Windows (`Desktop`, `Downloads`, or USB drive). It detects whether your system is **AMD64 (`x64`)**, **ARM64**, or **32-bit `x86`**, extracts the matching native binary once to `%LOCALAPPDATA%\TechTink\RefurbQA\bin\<arch>\`, and launches it natively.
 3. Accept the **Administrator (UAC)** prompt. Kernel sensor drivers (`LibreHardwareMonitor` / `PawnIO`), `smartctl`, and battery IOCTL queries require elevated privileges.
-4. Cached tool packs and exported reports are stored automatically under:
+4. Cached tool packs, native binaries, and exported reports are stored automatically under:
    ```text
    %LOCALAPPDATA%\TechTink\RefurbQA\
-     ├── tools\     (downloaded diagnostic helpers)
-     └── Reports\   (default HTML / JSON / CSV report output)
+     ├── bin\<arch>\  (unpacked native executable for your CPU)
+     ├── tools\       (downloaded diagnostic helpers)
+     └── Reports\     (default HTML / JSON / CSV report output)
    ```
 
 ### Portable USB Folder Mode (100% Offline)

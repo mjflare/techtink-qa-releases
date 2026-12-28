@@ -10,16 +10,13 @@ Official public distribution repository for **TechTink.ir RefurbQA** — the ref
 
 **[Browse All Release Assets](https://github.com/mjflare/techtink-qa-releases/releases/latest)** | **[View Changelog](CHANGELOG.md)** | **[Read Technician & User Guide](docs/USER_GUIDE.md)**
 
-### Main Standalone Application (Single-File `.exe`)
+### Main Standalone Application (Single-File Universal Native `.exe`)
 
-Download **one file** (~5 MB) — no installer required. Heavy helper packs download automatically on first launch or on demand inside the app and are cached permanently under `%LOCALAPPDATA%\TechTink\RefurbQA\tools\`.
+Download **one file (`TechTinkQA.exe`, ~7.9 MB)** — no installer and no architecture guessing required. Inside this single `.exe`, native builds for **64-bit (`AMD64`), 32-bit (`x86`), and `ARM64`** are compressed together: on launch it detects your Windows CPU architecture (`IsWow64Process2`), unpacks only the exact native binary into `%LOCALAPPDATA%\TechTink\RefurbQA\bin\<arch>\`, and caches optional heavy tool packs on demand under `%LOCALAPPDATA%\TechTink\RefurbQA\tools\`.
 
-| File | Target Architecture | Recommended For | Direct Download |
-| :--- | :--- | :--- | :--- |
-| **`TechTinkQA.exe`** | Universal (`x86` host + native `x64`/`ARM64` child helpers) | **Recommended for all laptops** (Win 7 SP1 / 10 / 11) | [Download `TechTinkQA.exe`](https://github.com/mjflare/techtink-qa-releases/releases/latest/download/TechTinkQA.exe) |
-| `TechTinkQA-amd64.exe` | Native 64-bit (`x86_64`) | Dedicated 64-bit Intel/AMD Windows 10/11 | [Download `TechTinkQA-amd64.exe`](https://github.com/mjflare/techtink-qa-releases/releases/latest/download/TechTinkQA-amd64.exe) |
-| `TechTinkQA-arm64.exe` | Native ARM64 (`aarch64`) | Snapdragon / Windows on ARM laptops | [Download `TechTinkQA-arm64.exe`](https://github.com/mjflare/techtink-qa-releases/releases/latest/download/TechTinkQA-arm64.exe) |
-| `TechTinkQA-x86.exe` | Native 32-bit (`x86`) | Legacy 32-bit Windows installations | [Download `TechTinkQA-x86.exe`](https://github.com/mjflare/techtink-qa-releases/releases/latest/download/TechTinkQA-x86.exe) |
+| File | Architecture Coverage | Direct Download |
+| :--- | :--- | :--- |
+| **`TechTinkQA.exe`** | Universal dispatcher embedding native **`x64` (`AMD64`)**, **`x86`**, and **`ARM64`** binaries | [Download `TechTinkQA.exe`](https://github.com/mjflare/techtink-qa-releases/releases/latest/download/TechTinkQA.exe) |
 
 ### Optional / Offline Asset Packs & Checksums
 
