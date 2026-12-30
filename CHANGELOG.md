@@ -5,9 +5,9 @@ Official release binaries are published exclusively at [mjflare/techtink-qa-rele
 
 ---
 
-## [v0.1.0-beta] — 0.1 Beta (2026-12-28)
+## [v0.2.0-beta] — 0.2 Beta (2026-12-30)
 
-First public beta release of the unified **TechTink.ir RefurbQA** Windows diagnostic suite and cloud companion.
+Feature release adding Over-The-Air self-updates, fullscreen 1080p H.264+AAC video battery endurance testing, ~200-nit brightness calibration, real measured battery capacity vs. BMS comparison, and layout fixes.
 
 ### Highlights & New Features
 
@@ -16,22 +16,30 @@ First public beta release of the unified **TechTink.ir RefurbQA** Windows diagno
   - Downloads universal `TechTinkQA.exe` over native WinHTTP with live MB/% progress, strictly validates PE binary headers and **SHA-256** digest via Windows `bcrypt.dll` (`expected_sha256` from GitHub API / `SHA256SUMS.txt`), atomically replaces the running universal executable after exit, and automatically relaunches the updated version.
   - Launcher (`techtink_launcher`) now prefers embedded version-matched per-arch binaries cleanly and forwards `--launcher-exe` across UAC elevation.
 
+- **Fullscreen 1-Hour Battery Video Playback Test, 200-nit Brightness & Real Capacity Verification**
+  - Automatically launches into **fullscreen theater mode** with a two-row translucent **Live Telemetry HUD** (`LIVE`/`PAUSED`, elapsed/target timer, real playback runtime estimate, wattage draw, voltage, `Real ∫P·dt mWh` vs `BMS Δ mWh`, `Real Cap` vs `BMS`, CPU/GPU load & °C, fan RPM/PWM, brightness, and stream/audio controls).
+  - Pre-configured with a verified **1080p H.264 + AAC Stereo Audio** stream (`Sintel Trailer` via `https://media.w3.org/2010/05/sintel/trailer_hd.mp4`), editable stream URL field, **Cache Offline (14 MB)** WinHTTP downloader (`tools\video\`), local `.mp4`/`.wmv`/`.mkv` picker, and **Built-in 1080p Motion Video Loop** fallback with synced Media Foundation + **CPAL** stereo audio playback.
+  - **Industry-Standard ~200 nit Screen Brightness Calibration:** Automatically probes display peak luminance (`IDXGIOutput6::MaxLuminance` + `WmiMonitorBrightness` internal laptop panel / `dxva2.dll` DDC/CI fallback), locks display brightness to **~200 nits** (`67%` on standard `300 nit` panels, plus `250/300/400/500 nit` presets & slider) during testing, and **automatically restores original brightness** on pause, stop, completion, or exit.
+  - **Real Measured Capacity vs. BMS Comparison:** Integrates hardware `IOCTL_BATTERY_QUERY_STATUS.Rate` power draw ($\int P\,dt$) over the test window (`>= 2%` drop), divides by observed `%` State-of-Charge drop to compute **Real Measured Full Capacity (`mWh` & health %)** instead of trusting potentially drifted BMS firmware reports, computes playback runtime from **Real Capacity** alongside **BMS Claimed Runtime**, and highlights over-reporting (`phantom capacity`) vs accurate batteries.
+
+- **Clean Two-Row Apple-Style Header Bar**
+  - Separated top brand/controls cleanly from the live device identity & `CPU`/`GPU`/`FAN`/`QA` telemetry strip with narrow-window wrapping so header controls and telemetry badges never overlap.
+
+---
+
+## [v0.1.0-beta] — 0.1 Beta (2026-12-28)
+
+First public beta release of the unified **TechTink.ir RefurbQA** Windows diagnostic suite and cloud companion.
+
+### Highlights & New Features
+
 - **Single-File Universal Native Dispatcher & On-Demand Asset Cache**
   - Single **`TechTinkQA.exe`** (~7.9 MB) embeds Deflate-compressed **native binaries for all 3 architectures (`AMD64`, `x86`, `ARM64`)**, detects the host OS architecture at runtime (`IsWow64Process2` + Win7 fallback), unpacks and executes the exact native binary into `%LOCALAPPDATA%\TechTink\RefurbQA\bin\<arch>\`, and embeds `TechTink.ico` + PE version resources across executable, taskbar, titlebar, and Alt+Tab.
   - Standalone runs automatically cache heavy tool packs under `%LOCALAPPDATA%\TechTink\RefurbQA\tools\`, while traditional portable USB bundles (`bin\<arch>\` + `tools\` alongside `TechTinkQA.exe`) remain 100% supported.
   - Native Windows **WinHTTP streaming downloader** with live byte/MB progress bars across all screens (`CPU Stress`, `GPU Stress`, `Audio`, `Wallpapers`, `Module Updates`, and global footer), automatic `qa.techtink.ir` -> GitHub Releases fallback, safe `lhm_probe` stop/restart, and automatic post-extraction SMART & audio refresh.
 
-- **1-Hour Battery Video Playback Endurance Test & Runtime Calculator**
-  - Added a dedicated video playback drain test in the **Battery Report** tab defaulting to **60 minutes (1 hour)** (with `15m`, `30m`, `60m`, `90m`, and `2h` presets).
-  - Pre-configured with a verified **1080p H.264 + AAC Stereo Audio** stream (`Sintel Trailer` via `https://media.w3.org/2010/05/sintel/trailer_hd.mp4`), editable stream URL field, **Cache Offline (14 MB)** WinHTTP downloader (`tools\video\`), local `.mp4`/`.wmv`/`.mkv` picker, and zero-dependency **Built-in 1080p Motion Video Loop** fallback.
-  - **Synced Audio + Video Playback:** Decodes both the H.264 video track and AAC/PCM audio track simultaneously through Windows Media Foundation (`IMFSourceReader`) -> **CPAL** stereo output with live mute & volume controls.
-  - **Industry-Standard ~200 nit Screen Brightness Calibration:** Automatically probes display peak luminance (`IDXGIOutput6::MaxLuminance` + `WmiMonitorBrightness` internal laptop panel / `dxva2.dll` DDC/CI fallback), locks display brightness to **~200 nits** (`67%` on standard `300 nit` panels, plus `250/300/400/500 nit` presets & slider) during testing, and **automatically restores original brightness** on pause, stop, completion, or exit.
-  - **Real Measured Capacity vs. BMS Comparison:** Integrates hardware `IOCTL_BATTERY_QUERY_STATUS.Rate` power draw ($\int P\,dt$) over the test window (`>= 2%` drop), divides by observed `%` State-of-Charge drop to compute **Real Measured Full Capacity (`mWh` & health %)** instead of trusting potentially drifted BMS firmware reports, computes playback runtime from **Real Capacity** alongside **BMS Claimed Runtime**, and highlights over-reporting (`phantom capacity`) vs accurate batteries.
-  - Samples Win32 `IOCTL_BATTERY_QUERY_STATUS` every 2 seconds without UI stutter, keeps the display awake via `SetThreadExecutionState`, guards against AC charger connections mid-run, and calculates:
-    - **Estimated Total Playback Time (100% -> 0% at current battery health)**
-    - **New-Battery Design Equivalent Time** & **Remaining Time**
-    - **Average Power Draw (W)**, **Drain Rate (%/hr)**, and live **% Discharge Curve**
-  - Automatically records results to the `battery` QA station summary and HTML/JSON/CSV certificate.
+- **Initial Battery Video Playback Framework**
+  - Added the 1-hour video playback drain test in the **Battery Report** tab (`15m`, `30m`, `60m`, `90m`, and `2h` presets) sampling Win32 `IOCTL_BATTERY_QUERY_STATUS` every 2 seconds without UI stutter, keeping the display awake via `SetThreadExecutionState`, guarding against AC charger connections mid-run, and plotting the live `%` discharge curve for the HTML/JSON/CSV QA certificate.
 
 - **Cloud Auth Gate & Real-Time Web Sync (`qa.techtink.ir`)**
   - Persian browser-login lock screen preventing unauthorized app execution until verified via `qa.techtink.ir` (`techtinkqa://` protocol deep link or 6-character pairing code).
