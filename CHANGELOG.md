@@ -5,6 +5,18 @@ Official release binaries are published exclusively at [mjflare/techtink-qa-rele
 
 ---
 
+## [v0.2.1-beta] — 0.2.1 Beta (2026-12-30)
+
+Usability & clipboard release for browser pairing tokens.
+
+### Highlights & New Features
+
+- **Session Token Paste Button & Native Win32 Clipboard Support**
+  - Added a dedicated **`جایگذاری` (Paste)** button right on the Persian browser-login lock screen and a **`Paste`** button in the **TechTink Account & Cloud Sync** modal (`extract_session_code_from_paste` supports raw session codes, full URLs with `?session=`/`?code=`, and `techtinkqa://` deep links, auto-connecting on valid tokens).
+  - Wired full native Windows clipboard reading & writing (`OpenClipboard` / `GetClipboardData(CF_UNICODETEXT)` / `SetClipboardData`) into `egui_sw`, enabling `Ctrl+V` paste and `Copy Code` across the entire UI.
+
+---
+
 ## [v0.2.0-beta] — 0.2 Beta (2026-12-30)
 
 Feature release adding Over-The-Air self-updates, fullscreen 1080p H.264+AAC video battery endurance testing, ~200-nit brightness calibration, real measured battery capacity vs. BMS comparison, and layout fixes.
