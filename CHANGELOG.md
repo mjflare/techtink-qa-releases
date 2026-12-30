@@ -5,6 +5,16 @@ Official release binaries are published exclusively at [mjflare/techtink-qa-rele
 
 ---
 
+## [v0.2.4-beta] — 0.2.4 Beta (2026-12-30)
+
+### Cloud Sync & Reporting Improvements
+
+- **Automatic Site Upload on Report Export**
+  - Clicking **Export HTML Certificate + JSON + CSV** inside RefurbQA now automatically uploads the full exported `QaReportBundle` JSON along with **Technician Notes** (`technician_notes` at both top-level and inside `report`) to `POST /api/qa/sessions/{code}/report`.
+  - Added live cloud sync status confirmation directly below the export controls (`Synced exported report & technician notes to TechTink.ir...`), while still respecting the OEM product key redaction setting.
+
+---
+
 ## [v0.2.3-beta] — 0.2.3 Beta (2026-12-30)
 
 ### Bug Fixes & Typography Improvements

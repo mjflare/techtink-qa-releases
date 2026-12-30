@@ -1,6 +1,6 @@
 # TechTink.ir RefurbQA — Technician & User Guide
 
-Welcome to the official guide for **TechTink.ir RefurbQA (`v0.2.3 Beta`)**.
+Welcome to the official guide for **TechTink.ir RefurbQA (`v0.2.4 Beta`)**.
 
 ---
 
