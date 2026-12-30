@@ -11,6 +11,11 @@ First public beta release of the unified **TechTink.ir RefurbQA** Windows diagno
 
 ### Highlights & New Features
 
+- **Over-The-Air (OTA) Self-Updating Application (`TechTinkQA.exe`)**
+  - Added automatic startup update checks and manual one-click **OTA App Self-Updater** inside **Module Updates** + a header **`Update`** notification pill whenever a newer release or hotfix build is published to [`mjflare/techtink-qa-releases`](https://github.com/mjflare/techtink-qa-releases/releases).
+  - Downloads universal `TechTinkQA.exe` over native WinHTTP with live MB/% progress, strictly validates PE binary headers and **SHA-256** digest via Windows `bcrypt.dll` (`expected_sha256` from GitHub API / `SHA256SUMS.txt`), atomically replaces the running universal executable after exit, and automatically relaunches the updated version.
+  - Launcher (`techtink_launcher`) now prefers embedded version-matched per-arch binaries cleanly and forwards `--launcher-exe` across UAC elevation.
+
 - **Single-File Universal Native Dispatcher & On-Demand Asset Cache**
   - Single **`TechTinkQA.exe`** (~7.9 MB) embeds Deflate-compressed **native binaries for all 3 architectures (`AMD64`, `x86`, `ARM64`)**, detects the host OS architecture at runtime (`IsWow64Process2` + Win7 fallback), unpacks and executes the exact native binary into `%LOCALAPPDATA%\TechTink\RefurbQA\bin\<arch>\`, and embeds `TechTink.ico` + PE version resources across executable, taskbar, titlebar, and Alt+Tab.
   - Standalone runs automatically cache heavy tool packs under `%LOCALAPPDATA%\TechTink\RefurbQA\tools\`, while traditional portable USB bundles (`bin\<arch>\` + `tools\` alongside `TechTinkQA.exe`) remain 100% supported.

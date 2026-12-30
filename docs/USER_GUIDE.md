@@ -80,9 +80,10 @@ Located under **Display & Ghosting**:
 
 ---
 
-## 4. Built-in Updater & Manual Cache Management
+## 4. Built-in OTA App Updater & Cache Management
 
-Open the **Updates & Tools** tab at any time to:
+Open the **Module Updates** tab at any time to:
+- **Application OTA Update (`TechTinkQA.exe`):** Automatically checks `mjflare/techtink-qa-releases` on startup (or manually via **Check for App Update**) for newer versions or hotfix builds, downloads `TechTinkQA.exe` over WinHTTP with PE & SHA-256 verification, and cleanly replaces/restarts the universal app.
 - Check GitHub releases & update `LibreHardwareMonitorLib.dll`, `smartctl.exe`, `PawnIO_setup.exe`, or `memtest_vulkan.exe`.
 - Re-download any of the four cloud asset packs (`core-tools`, `prime95`, `furmark`, `backgrounds`) directly into your local `tools\` cache.
 
