@@ -5,6 +5,18 @@ Official release binaries are published exclusively at [mjflare/techtink-qa-rele
 
 ---
 
+## [v0.2.3-beta] — 0.2.3 Beta (2026-12-30)
+
+### Bug Fixes & Typography Improvements
+
+- **Persian Typography Rendering Fix**
+  - Replaced separated `rooyin_bold` display glyphs on Persian brand titles, login lock screen headings, and the splash slogan with crisp, smoothly connected Windows Segoe UI Bold (`segoeuib.ttf`) / Tahoma Bold glyphs (`persian_font`).
+  - Added Tahoma/Segoe Persian fallback fonts to `FontFamily::Monospace` so Persian text stays readable even in monospace diagnostic previews.
+  - Removed double visual-RTL conversion on Windows GDI `TextOutW` sharpness samples so Uniscribe shapes and orders Persian text natively.
+  - Replaced the hardcoded `v0.1 Beta` splash screen footer string with the live `APP_VERSION_DISPLAY` version string.
+
+---
+
 ## [v0.2.2-beta] — 0.2.2 Beta (2026-12-30)
 
 ### Highlights & New Features
