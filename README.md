@@ -1,4 +1,4 @@
-# TechTink.ir RefurbQA (`v0.2.1 Beta`)
+# TechTink.ir RefurbQA (`v0.2.2 Beta`)
 
 Official public distribution repository for **TechTink.ir RefurbQA** — the refurbished laptop hardware diagnostic, stress-testing, and QA certification suite for Windows.
 
@@ -6,7 +6,7 @@ Official public distribution repository for **TechTink.ir RefurbQA** — the ref
 
 ---
 
-## Downloads — Latest Release (`v0.2.1-beta`)
+## Downloads — Latest Release (`v0.2.2-beta`)
 
 **[Browse All Release Assets](https://github.com/mjflare/techtink-qa-releases/releases/latest)** | **[View Changelog](CHANGELOG.md)** | **[Read Technician & User Guide](docs/USER_GUIDE.md)**
 

@@ -5,6 +5,17 @@ Official release binaries are published exclusively at [mjflare/techtink-qa-rele
 
 ---
 
+## [v0.2.2-beta] — 0.2.2 Beta (2026-12-30)
+
+### Highlights & New Features
+
+- **Wi-Fi & Bluetooth Module Power Control + Auto-Enable Prompt**
+  - Detects when Wi-Fi or Bluetooth hardware radios are turned OFF or disabled (combining Windows WinRT `Radio` API, `NetAdapter`, `WlanApi`, and PnP `Get-PnpDevice`, filtering out unplugged phantom BT peripherals).
+  - Automatically prompts the user via an in-app modal dialog & banner to turn OFF/disabled modules ON before wireless scanning.
+  - Added dedicated **Turn Wi-Fi On / Off** and **Turn Bluetooth On / Off** switches right inside **Wi-Fi & Bluetooth** (`Windows.Devices.Radios.Radio.SetStateAsync` + `WlanSvc`/`bthserv`/`NetAdapter`/`PnpDevice` fallback + auto re-scan).
+
+---
+
 ## [v0.2.1-beta] — 0.2.1 Beta (2026-12-30)
 
 Usability & clipboard release for browser pairing tokens.
